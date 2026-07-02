@@ -46,7 +46,7 @@ const loginUser=async(req,res)=>{
 
     if(!user){
         return res.status(400).json({
-            message:"Invalid email or password"
+            message:"Register to login"
         });
     }
     const isMatch=await bcrypt.compare(password,user.password);

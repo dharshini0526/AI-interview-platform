@@ -12,8 +12,8 @@ const app=express();
 app.use(express.json());
 app.use(cors());
 app.use("/api/auth",authRoutes);
-app.use("/api/interviews",interviewRoutes);
-app.use("/api/questions",questionRoutes);
+app.use("/api/interview",interviewRoutes);
+app.use("/api/question",questionRoutes);
 
 connectDB();
 const PORT=process.env.PORT||5000;

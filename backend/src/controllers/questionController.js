@@ -40,7 +40,8 @@ const evaluateAnswers=async(req,res)=>{
     try{
         const questionId=req.params.id;
         const question=await Question.findById(questionId);
-        
+        const interview = await Interview.findById(question.interview);
+
 
         if (interview.user.toString() !== req.user._id.toString()) {
         return res.status(401).json({
@@ -52,7 +53,6 @@ const evaluateAnswers=async(req,res)=>{
                 message:"Question not found"
             })
         }
-        const interview = await Interview.findById(question.interview);
         const {answer}=req.body;
         const result=await evaluateAnswersWithAI(
             question.question,
@@ -79,4 +79,21 @@ const evaluateAnswers=async(req,res)=>{
     }
 };
 
-module.exports={addQuestion,evaluateAnswers};
+const getQuestionsByInterview = async (req, res) => {
+    try {
+        const interviewId = req.params.id;
+
+        const questions = await Question.find({
+            interview: interviewId,
+        });
+
+        res.status(200).json(questions);
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to fetch questions",
+            error: error.message,
+        });
+    }
+};
+
+module.exports={addQuestion,evaluateAnswers, getQuestionsByInterview};
