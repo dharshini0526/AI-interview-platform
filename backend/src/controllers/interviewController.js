@@ -142,7 +142,7 @@ const updateMyInterview=async(req,res)=>{
 const getMyInterviewById=async(req,res)=>{
     const interviewId=req.params.id;
     const interview=await Interview.findById(interviewId);
-
+    try{
     if(!interview){
         return res.status(400).json({
             message:"Interview not found"
@@ -159,7 +159,13 @@ const getMyInterviewById=async(req,res)=>{
     res.status(200).json({
     interview,
     questions
-    });
+    });}
+        catch(error){
+        res.status(500).json({
+            message:"Failed to get interview",
+            error:error.message
+        });
+    }
 }
 
 module.exports ={createInterview,getMyInterview,deleteMyInterview,updateMyInterview,getMyInterviewById};

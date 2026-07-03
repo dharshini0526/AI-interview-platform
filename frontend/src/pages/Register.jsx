@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
+import toast from "react-hot-toast";
+import imgg from "../assets/Blackbox.webp";
 
 function Register() {
     const navigate = useNavigate();
@@ -18,12 +20,11 @@ function Register() {
                 email,
                 password,
             });
-
-            alert(response.data.message || "Registration Successful");
+            toast.success(response.data.message || "Registration Successful");
 
             navigate("/");
         } catch (error) {
-            alert(error.response?.data?.message || "Registration Failed");
+            toast.error(error.response?.data?.message || "Registration Failed");
         }
     };
 
@@ -31,7 +32,18 @@ function Register() {
         <div className="container-fluid vh-100">
             <div className="row h-100">
 
-                <div className="col-md-7 bg-dark"></div>
+                <div className="col-md-7 ">
+                    <img
+                    src={imgg}
+                    alt="AI Interview"
+                        className="w-100 h-100"
+                        style={{
+                            objectFit: "cover",
+                            minHeight: "100vh"
+                        }}
+
+                    />
+                </div>
 
                 <div className="col-md-5 d-flex justify-content-center align-items-center">
                     <div className="w-75">
@@ -84,7 +96,7 @@ function Register() {
 
                             <div className="text-center">
                             Already have an account?{" "}
-                                <Link to="/" className="text-decoration-none">
+                                <Link to="/login" className="text-decoration-none">
                                     Login
                                 </Link>
                             </div>

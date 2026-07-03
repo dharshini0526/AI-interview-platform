@@ -2,7 +2,8 @@ import {useState } from "react";
 import api from "../services/api";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-
+import toast from "react-hot-toast";
+import img from "../assets/Blackbox.webp"
 
 function Login(){
 
@@ -19,11 +20,12 @@ function Login(){
                 password,
             });
             localStorage.setItem("token",response.data.token);
-            alert("Login Successful");
+            localStorage.setItem("fullName", response.data.user.fullName);
+            toast.success("Login successful");
             navigate("/dashboard");
         }
         catch(error){
-            alert(error.response?.data?.message || "Login Failed");
+            toast.error(error.response?.data?.message || "Login Failed");
         }
         console.log({
         email,
@@ -34,7 +36,18 @@ function Login(){
     return(
         <div className="container-fluid vh-100">
             <div className="row h-100">
-                <div className="col-md-7 bg-dark"></div>
+                <div className="col-md-7">
+                    <img
+                        src={img}
+                        alt="AI Interview"
+                        className="w-100 h-100"
+                        style={{
+                            objectFit: "cover",
+                            minHeight: "100vh"
+                        }}
+                    />
+            
+                </div>
                 <div className="col-md-5 d-flex justify-content-center align-items-center">
                     <div className="w-75">
                     <h1 className="text-center mb-3"><strong>SIGN IN </strong></h1>

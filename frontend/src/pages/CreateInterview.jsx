@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
+import toast, { Toaster } from "react-hot-toast";
 
 function CreateInterview() {
     const navigate = useNavigate();
@@ -23,12 +24,12 @@ function CreateInterview() {
                 numberOfQuestions,
             });
 
-            alert("Interview Created Successfully");
+            toast.success("Interview Created Successfully");
 
             navigate("/dashboard");
 
         } catch (error) {
-            alert(error.response?.data?.message || "Failed to create interview");
+            toast.error(error.response?.data?.message || "Failed to create interview");
         }
     };
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../services/api";
+import toast from "react-hot-toast";
 
 function Interview() {
     const { id } = useParams();
@@ -26,13 +27,13 @@ function Interview() {
             const response = await api.get(`/question/interview/${id}`);
             setQuestions(response.data);
         } catch (error) {
-            alert(error.response?.data?.message || "Failed to fetch questions");
+            toast.error(error.response?.data?.message || "Failed to fetch questions");
         }
     };
 
     const handleSubmit = async () => {
         if (!answer.trim()) {
-            alert("Please enter your answer");
+            toast.error("Please enter your answer");
             return;
         }
 
@@ -67,7 +68,7 @@ function Interview() {
 
             setSubmitted(true);
         } catch (error) {
-            alert(error.response?.data?.message || "Failed to evaluate answer");
+            toast.error(error.response?.data?.message || "Failed to evaluate answer");
         } finally {
             setLoading(false);
         }
@@ -103,7 +104,7 @@ function Interview() {
                 <div className="card shadow p-4">
 
                     <h2 className="text-center mb-4">
-                        🎉 Interview Completed
+                         Interview Completed
                     </h2>
 
                     <h4 className="text-center">
